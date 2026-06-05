@@ -2,7 +2,7 @@ import axios from "axios";
 
 const axiosApi = axios.create({
   baseURL:
-    "https://js31-suli-pushka-default-rtdb.europe-west1.firebasedatabase.app",
+    "https://js31-suli-pushka-default-rtdb.europe-west1.firebasedatabase.app/",
 });
 
 export default axiosApi;
