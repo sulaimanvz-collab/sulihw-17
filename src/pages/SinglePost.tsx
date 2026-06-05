@@ -38,28 +38,30 @@ const SinglePost = () => {
   if (loading) return <h2>Загрузка...</h2>;
   if (!post) return <h2>Пост не найден!</h2>;
 
-  return (
-    <div className="container mt-4" style={{ maxWidth: "700px" }}>
-      <div className="card p-4 shadow-sm">
-        <h1>{post.title}</h1>
-        <p className="text-muted">
-          Дата: {new Date(post.createdAt).toLocaleString()}
-        </p>
-        <hr />
-        <p style={{ whiteSpace: "pre-wrap" }}>{post.content}</p>
-        <hr />
+ return (
+   <div className="container mt-4" style={{ maxWidth: "700px" }}>
+     <div className="card p-4 shadow bg-secondary text-light border-0">
+       <h1 className="fw-bold">{post.title}</h1>
+       <p className="text-warning">
+         Дата: {new Date(post.createdAt).toLocaleString()}
+       </p>
+       <hr className="border-light" />
+       <p style={{ whiteSpace: "pre-wrap" }} className="fs-5">
+         {post.content}
+       </p>
+       <hr className="border-light" />
 
-        <div className="d-flex border-top pt-3">
-          <button onClick={deletePost} className="btn btn-danger me-3">
-            Удалить
-          </button>
-          <Link to={`/posts/${id}/edit`} className="btn btn-warning">
-            Редактировать
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+       <div className="d-flex pt-2">
+         <button onClick={deletePost} className="btn btn-danger me-3 fw-bold">
+           Удалить
+         </button>
+         <Link to={`/posts/${id}/edit`} className="btn btn-warning fw-bold">
+           Редактировать
+         </Link>
+       </div>
+     </div>
+   </div>
+ );
 };
 
 export default SinglePost;

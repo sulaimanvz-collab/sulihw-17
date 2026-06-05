@@ -57,37 +57,43 @@ const PostForm = () => {
     }
   };
 
-  return (
-    <div
-      className="card p-4 shadow-sm"
-      style={{ maxWidth: "600px", margin: "0 auto" }}
-    >
-      <h4>{id ? "Редактировать пост" : "Добавить новый пост"}</h4>
-      <form onSubmit={onFormSubmit}>
-        <div className="mb-3">
-          <label className="form-label">Заголовок</label>
-          <input
-            type="text"
-            className="form-control"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">Текст</label>
-          <textarea
-            className="form-control"
-            rows={6}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-          />
-        </div>
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? "Сохранение..." : "Сохранить"}
-        </button>
-      </form>
-    </div>
-  );
+return (
+  <div
+    className="card p-4 shadow bg-secondary text-light"
+    style={{ maxWidth: "600px", margin: "20px auto" }}
+  >
+    <h4 className="mb-3">
+      {id ? "Редактировать пост" : "Добавить новый пост"}
+    </h4>
+    <form onSubmit={onFormSubmit}>
+      <div className="mb-3">
+        <label className="form-label">Заголовок</label>
+        <input
+          type="text"
+          className="form-control bg-dark text-light border-secondary"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+      </div>
+      <div className="mb-3">
+        <label className="form-label">Текст</label>
+        <textarea
+          className="form-control bg-dark text-light border-secondary"
+          rows={6}
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+        />
+      </div>
+      <button
+        type="submit"
+        className="btn btn-info w-100 fw-bold"
+        disabled={loading}
+      >
+        {loading ? "Сохранение..." : "Сохранить"}
+      </button>
+    </form>
+  </div>
+);
 };
 
 export default PostForm;

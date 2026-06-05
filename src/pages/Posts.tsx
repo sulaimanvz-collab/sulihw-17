@@ -40,17 +40,20 @@ const Posts = () => {
         <p>No posts yet. Go to 'Add' to create one!</p>
       ) : (
         posts.map((post) => (
-          <div key={post.id} className="card mb-3 p-3 shadow-sm">
-            <small className="text-muted">
-              Created on: {new Date(post.createdAt).toLocaleString()}
-            </small>
-            <h3 className="mt-1">{post.title}</h3>
-            <Link
-              to={`/posts/${post.id}`}
-              className="btn btn-link p-0 text-start mt-2"
-            >
-              Read more &gt;&gt;
-            </Link>
+          <div key={post.id} className="col-12 mb-3">
+            <div className="card shadow-sm p-3 bg-secondary text-light border-0">
+              <small className="text-warning">
+                Опубликовано: {new Date(post.createdAt).toLocaleString()}
+              </small>
+              <h3 className="h5 mt-2 fw-bold">{post.title}</h3>
+              <Link
+                to={`/posts/${post.id}`}
+                className="btn btn-outline-info btn-sm mt-2"
+                style={{ width: "max-content" }}
+              >
+                Читать далее &gt;&gt;
+              </Link>
+            </div>
           </div>
         ))
       )}
