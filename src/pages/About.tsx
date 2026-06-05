@@ -1,5 +1,5 @@
 const About = () => {
-  return <div>About page</div>;
+  return <div>вот короче я сделал страницу "О нас" вот так как комании или организации нет написать и нечего </div>;
 };
 
 export default About;
